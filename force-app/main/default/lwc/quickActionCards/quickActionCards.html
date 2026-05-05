@@ -1,0 +1,27 @@
+<template>
+    <section class="qa-wrapper">
+        <div class="qa-grid">
+
+            <div class="qa-card" onclick={handleSubmitClaim}>
+                <div class="qa-icon">➕</div>
+                <div class="qa-label">Submit Claim</div>
+            </div>
+
+            <div class="qa-card" onclick={handleViewClaims}>
+                <div class="qa-icon">📄</div>
+                <div class="qa-label">My Claims</div>
+            </div>
+
+            <div class="qa-card" onclick={handleUploadEvidence}>
+                <div class="qa-icon">📤</div>
+                <div class="qa-label">Upload Evidence</div>
+            </div>
+
+            <div class="qa-card ai" onclick={handleAskAI}>
+                <div class="qa-icon">🤖</div>
+                <div class="qa-label">Ask Agentforce</div>
+            </div>
+
+        </div>
+    </section>
+</template>

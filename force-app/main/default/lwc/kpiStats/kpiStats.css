@@ -1,0 +1,35 @@
+.kpi-wrapper {
+    padding: 3rem 5rem;
+    background: #ffffff;
+}
+
+.kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.6rem;
+}
+
+.kpi-card {
+    text-align: center;
+    padding: 2rem 1rem;
+    border-radius: 16px;
+    background: #f9fafb;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.04);
+    transition: transform 0.2s ease;
+}
+
+.kpi-card:hover {
+    transform: translateY(-3px);
+}
+
+.kpi-value {
+    font-size: 2.1rem;
+    font-weight: 700;
+    color: #1b4fd6;
+    margin-bottom: 0.45rem;
+}
+
+.kpi-label {
+    font-size: 0.85rem;
+    color: #4b5563;
+}

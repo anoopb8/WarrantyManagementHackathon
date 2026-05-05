@@ -1,0 +1,27 @@
+<template>
+    <section class="kpi-wrapper">
+        <div class="kpi-grid">
+
+            <div class="kpi-card">
+                <div class="kpi-value">{avgApproval}</div>
+                <div class="kpi-label">Avg Approval Time (hrs)</div>
+            </div>
+
+            <div class="kpi-card">
+                <div class="kpi-value">{claimsToday}</div>
+                <div class="kpi-label">Claims Processed Today</div>
+            </div>
+
+            <div class="kpi-card">
+                <div class="kpi-value">{aiValidation}%</div>
+                <div class="kpi-label">AI Auto‑Validated</div>
+            </div>
+
+            <div class="kpi-card">
+                <div class="kpi-value">{pendingClaims}</div>
+                <div class="kpi-label">Pending Claims</div>
+            </div>
+
+        </div>
+    </section>
+</template>

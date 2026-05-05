@@ -1,0 +1,42 @@
+.qa-wrapper {
+    padding: 2.5rem 5rem;
+    background-color: #f8fafc;
+}
+
+.qa-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+}
+
+.qa-card {
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 2rem 1.5rem;
+    text-align: center;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+    transition: all 0.25s ease;
+}
+
+.qa-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 32px rgba(0, 0, 0, 0.12);
+}
+
+.qa-icon {
+    font-size: 2rem;
+    margin-bottom: 0.75rem;
+}
+
+.qa-label {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #1f2937;
+}
+
+/* AI special styling */
+.qa-card.ai {
+    background: linear-gradient(135deg, #eef6ff, #ffffff);
+    border: 1px solid #dbeafe;
+}
