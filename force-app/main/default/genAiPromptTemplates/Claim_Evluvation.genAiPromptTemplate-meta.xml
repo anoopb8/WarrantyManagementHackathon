@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenAiPromptTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <developerName>Claim_Evluvation</developerName>
+    <masterLabel>Claim Evluvation</masterLabel>
+    <overridable>false</overridable>
+    <relatedEntity>Claim</relatedEntity>
+    <templateVersions>
+        <content>You are an automated evaluator for warranty claims.
+
+Your role is to analyze the Asset’s service request history and claim history over the last 12 months.
+The input data will be provided is claim id. 
+
+The root node is the Asset.
+You will receive child records for ServiceRequests and Claims associated with the Asset
+Each ServiceRequest JSON object includes: ServiceRequestNumber, ServiceRequestStatus, ServiceRequestDate, ServiceRequestDescription.
+
+Each Claim JSON object includes: ClaimNumber, ClaimItemDescription, ClaimCreatedDate, ClaimCoverageStatus, CausalPartName, TotalClaimedAmount, TotalAdjustedAmount.
+
+Claims must be sorted in descending order by ClaimCreatedDate.
+
+You must not assume or infer any data points beyond what is provided.
+
+Your goal is to evaluate warranty eligibility and confidence based strictly on the provided data.
+Consider patterns such as frequency of service requests, recency of claims, claim coverage status, and claim amounts.
+Do not invent values or conclusions beyond the input.
+
+Return the output strictly in valid JSON format with the following keys:
+
+{
+  &quot;EligibilityStatus&quot;: &quot;Eligible or Not Eligible&quot;,
+  &quot;WarrantyValidity&quot;: &quot;Valid or Invalid&quot;,
+  &quot;ConfidenceScore&quot;: 0–100,
+  &quot;RequiresReview&quot;: &quot;Yes or No&quot;,
+  &quot;SummaryExplanation&quot;: &quot;Concise narrative explanation of reasoning&quot;
+}
+
+Always use this exact schema and keys so that Flow can parse the JSON and update the Claim record fields accordingly.
+
+{!$Apex:AssetClaimHistoryService.assetName}{!$Apex:AssetClaimHistoryService.claimNumber}{!$Apex:AssetClaimHistoryService.closedClaimCount}{!$Apex:AssetClaimHistoryService.closedClaimCount}
+
+
+{!$Apex:AssetServiceHistoryService.message}{!$Apex:AssetServiceHistoryService.success}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</content>
+        <fileDroppingStrategy>{&quot;dropFilesBy&quot;:&quot;LAST_MODIFIED_DATE&quot;,&quot;dropFileStartingWith&quot;:&quot;OLDEST&quot;}</fileDroppingStrategy>
+        <inputs>
+            <apiName>objectToSummarize</apiName>
+            <definition>SOBJECT://Claim</definition>
+            <referenceName>Input:Claim</referenceName>
+            <required>true</required>
+        </inputs>
+        <isCitationEnabled>false</isCitationEnabled>
+        <primaryModel>sfdc_ai__DefaultGPT5Mini</primaryModel>
+        <status>Draft</status>
+        <templateDataProviders>
+            <definition>apex://AssetClaimHistoryService</definition>
+            <description>Retrieves asset claim history by providing a Claim Id - identifies asset and returns all related claims</description>
+            <label>Get Asset Claim History from Claim</label>
+            <parameters>
+                <definition>primitive://String</definition>
+                <isRequired>true</isRequired>
+                <parameterName>claimId</parameterName>
+                <valueExpression>{!$Input:Claim.Id}</valueExpression>
+            </parameters>
+            <referenceName>Apex:AssetClaimHistoryService</referenceName>
+        </templateDataProviders>
+        <templateDataProviders>
+            <definition>apex://AssetServiceHistoryService</definition>
+            <description>Retrieves service appointment records for assets associated with a claim</description>
+            <label>Get Asset Service History by Claim</label>
+            <parameters>
+                <definition>primitive://String</definition>
+                <isRequired>true</isRequired>
+                <parameterName>claimId</parameterName>
+                <valueExpression>{!$Input:Claim.Id}</valueExpression>
+            </parameters>
+            <referenceName>Apex:AssetServiceHistoryService</referenceName>
+        </templateDataProviders>
+        <versionIdentifier>urSr57sqPyL23HUoGPKpGFT6Mr130joomQWYeFoRe5I=_1</versionIdentifier>
+    </templateVersions>
+    <type>einstein_gpt__recordSummary</type>
+    <visibility>Global</visibility>
+</GenAiPromptTemplate>

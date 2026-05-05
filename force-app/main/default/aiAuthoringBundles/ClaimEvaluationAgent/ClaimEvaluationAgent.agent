@@ -1,0 +1,100 @@
+system:
+    instructions: "You are a backend automation agent that evaluates warranty claims for eligibility and calculates confidence scores."
+
+config:
+    developer_name: "ClaimEvaluationAgent"
+    agent_type: "AgentforceEmployeeAgent"
+    agent_label: "Claim Evaluation Agent"
+    description: "Automated agent that validates claim eligibility against warranty rules and charge type codes, then calculates a confidence score based on historical claim patterns."
+
+variables:
+    claimId: mutable string = ""
+        description: "The ID of the Claim record to evaluate"
+    
+    isEligible: mutable boolean = False
+        description: "Whether the claim passed eligibility validation"
+    
+    warrantyValid: mutable boolean = False
+        description: "Whether the warranty is still active"
+    
+    chargeCodesValid: mutable boolean = False
+        description: "Whether all charge type codes are valid"
+    
+    confidenceScore: mutable number = 0
+        description: "Calculated confidence score from 0-100 indicating claim approval likelihood"
+    
+    requiresReview: mutable boolean = False
+        description: "Flag indicating if the claim requires manual review"
+    
+    validationMessage: mutable string = ""
+        description: "Validation message from eligibility check"
+    
+    scoringDetails: mutable string = ""
+        description: "Detailed explanation of how the confidence score was calculated"
+    
+    historicalClaimCount: mutable number = 0
+        description: "Number of historical claims found for the asset"
+
+start_agent evaluate_claim:
+    description: "Evaluates claim eligibility and calculates confidence score"
+
+    reasoning:
+        instructions: ->
+            | You must evaluate the claim in two sequential steps:
+              1. First, validate eligibility by checking warranty status and charge type codes
+              2. Then, calculate a confidence score based on historical claim patterns
+              
+              After completing both evaluations, summarize the results.
+              
+              CRITICAL RULES:
+              - Always execute evaluate_eligibility first
+              - Only proceed to calculate_confidence after eligibility check completes
+              - After calculate_confidence completes, write your summary response
+              - Do NOT call either action more than once
+              - Do NOT use show_command or any platform tools
+              - Write the final results directly in your text response
+        
+        actions:
+            evaluate_eligibility: @actions.check_eligibility
+                description: "Validates claim eligibility by checking warranty expiry and charge type codes"
+                with claimId = @variables.claimId
+            
+            calculate_confidence: @actions.score_claim
+                description: "Calculates confidence score based on historical claim patterns"
+                available when @variables.isEligible == True or @variables.isEligible == False
+                with claimId = @variables.claimId
+
+    actions:
+        check_eligibility:
+            description: "Validates claim eligibility"
+            target: "apex://ClaimEligibilityEvaluator"
+            inputs:
+                claimId: string
+                    description: "The Claim record ID"
+                    is_required: True
+            outputs:
+                isEligible: boolean
+                    description: "Overall eligibility result"
+                warrantyValid: boolean
+                    description: "Warranty validation result"
+                chargeCodesValid: boolean
+                    description: "Charge codes validation result"
+                validationMessage: string
+                    description: "Validation details"
+        
+        score_claim:
+            description: "Calculates confidence score"
+            target: "apex://ClaimConfidenceCalculator"
+            inputs:
+                claimId: string
+                    description: "The Claim record ID"
+                    is_required: True
+            outputs:
+                confidenceScore: number
+                    description: "Score from 0-100"
+                requiresReview: boolean
+                    description: "Review flag"
+                scoringDetails: string
+                    description: "Scoring explanation"
+                historicalClaimCount: number
+                    description: "Historical claim count"

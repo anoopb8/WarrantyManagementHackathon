@@ -36,5 +36,42 @@
     <members>*</members>
         <name>Flow</name>
     </types>
+     <types>
+        <members>*</members> <!-- Or specific agent name -->
+        <name>AiAuthoringBundle</name>
+    </types>
+    
+    <!-- 2. AGENTFORCE ACTIONS (Apex/Flow) -->
+    <types>
+        <members>*</members> <!-- Or specific action name -->
+        <name>GenAiFunction</name>
+    </types>
+    
+    <!-- 3. AGENTFORCE TOPICS (Function/Instruction Mapping) -->
+    <types>
+        <members>*</members> <!-- Or specific topic name -->
+        <name>GenAiPlugin</name>
+    </types>
+    
+    <!-- 4. PROMPT TEMPLATES (Used in Agent Instructions) -->
+    <types>
+        <members>*</members> <!-- Or specific prompt name -->
+        <name>GenAiPromptTemplate</name>
+    </types>
+    
+    <!-- 5. COMMUNITY PORTAL (Experience Cloud) -->
+    <types>
+        <members>NameOfYourCommunity</members>
+        <name>ExperienceBundle</name>
+    </types>
+    <types>
+        <members>NameOfYourCommunity</members>
+        <name>CustomSite</name>
+    </types>
+    <types>
+        <members>NameOfYourCommunity</members>
+        <name>Network</name>
+    </types>
+
     <version>66.0</version>
 </Package>

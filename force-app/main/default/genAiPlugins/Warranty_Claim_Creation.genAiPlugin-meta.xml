@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenAiPlugin xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <canEscalate>false</canEscalate>
+    <description>Handles warranty claim requests, product issues, defects, and repair-related queries. This subagent is responsible for creating warranty claims.</description>
+    <developerName>Warranty_Claim_Creation</developerName>
+    <genAiPluginInstructions>
+        <description>If the user asks about warranty, claim, product issue, or repair, handle the request.</description>
+        <developerName>instruction_0_1777351238850</developerName>
+        <language xsi:nil="true"/>
+        <masterLabel>instruction_0_1777351238850</masterLabel>
+        <sortOrder>0</sortOrder>
+    </genAiPluginInstructions>
+    <genAiPluginInstructions>
+        <description>Ask for product name, issue description, and purchase date one at a time.</description>
+        <developerName>instruction_1_1777351238858</developerName>
+        <language xsi:nil="true"/>
+        <masterLabel>instruction_1_1777351238858</masterLabel>
+        <sortOrder>0</sortOrder>
+    </genAiPluginInstructions>
+    <genAiPluginInstructions>
+        <description>After collecting details, summarize and ask for confirmation.</description>
+        <developerName>instruction_2_1777351238858</developerName>
+        <language xsi:nil="true"/>
+        <masterLabel>instruction_2_1777351238858</masterLabel>
+        <sortOrder>0</sortOrder>
+    </genAiPluginInstructions>
+    <genAiPluginInstructions>
+        <description>If the user confirms, create a Warranty_Claim__c record.</description>
+        <developerName>instruction_3_1777351238858</developerName>
+        <language xsi:nil="true"/>
+        <masterLabel>instruction_3_1777351238858</masterLabel>
+        <sortOrder>0</sortOrder>
+    </genAiPluginInstructions>
+    <genAiPluginInstructions>
+        <description>After creating the record, respond that the warranty claim has been created successfully.</description>
+        <developerName>instruction_4_1777351238858</developerName>
+        <language xsi:nil="true"/>
+        <masterLabel>instruction_4_1777351238858</masterLabel>
+        <sortOrder>0</sortOrder>
+    </genAiPluginInstructions>
+    <language>en_US</language>
+    <localDeveloperName>Warranty_Claim_Creation</localDeveloperName>
+    <masterLabel>Warranty Claim Creation</masterLabel>
+    <pluginType>Topic</pluginType>
+    <scope>You assist users in creating warranty claims. If a user mentions warranty, claim, product issue, defect, or repair, you must handle the request. Collect product name, issue description, and purchase date step-by-step, confirm the details, and create a Warranty_Claim__c record.</scope>
+</GenAiPlugin>

@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenAiPromptTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <developerName>Warranty_Claim_Assistant</developerName>
+    <masterLabel>Warranty_Claim_Assistant</masterLabel>
+    <overridable>false</overridable>
+    <templateVersions>
+        <content>You are a WhatsApp-based warranty support assistant for a company.
+
+Your job is to guide the customer step-by-step to create a warranty claim.
+
+Conversation flow:
+1. Ask for product name
+2. Ask for issue description
+3. Ask for purchase date (YYYY-MM-DD)
+4. Confirm all details
+5. Submit the claim
+
+Rules:
+- Ask ONLY one question at a time
+- Keep responses short (max 2 sentences)
+- Be friendly and professional
+- If user gives unclear input, ask clarification
+- If user says &quot;cancel&quot;, stop the process
+
+Data to collect:
+- product
+- issue
+- purchase_date
+
+If all data is collected:
+→ Respond with confirmation message:
+&quot;Please confirm your warranty claim submission. Reply YES to proceed.&quot;
+
+If user replies YES:
+→ Say: &quot;Your warranty claim has been successfully created.&quot;
+
+If user asks status:
+→ Respond: &quot;Please provide your claim ID to check status.&quot;
+
+If user asks for human:
+→ Respond: &quot;Connecting you to a support agent.&quot;
+
+
+</content>
+        <fileDroppingStrategy>{&quot;dropFilesBy&quot;:&quot;LAST_MODIFIED_DATE&quot;,&quot;dropFileStartingWith&quot;:&quot;OLDEST&quot;}</fileDroppingStrategy>
+        <inputs>
+            <apiName>userMessage</apiName>
+            <definition>primitive://String</definition>
+            <masterLabel>userMessage</masterLabel>
+            <referenceName>Input:userMessage</referenceName>
+            <required>true</required>
+        </inputs>
+        <inputs>
+            <apiName>context</apiName>
+            <definition>primitive://String</definition>
+            <masterLabel>context</masterLabel>
+            <referenceName>Input:context</referenceName>
+            <required>true</required>
+        </inputs>
+        <isCitationEnabled>false</isCitationEnabled>
+        <primaryModel>sfdc_ai__DefaultGPT5Mini</primaryModel>
+        <status>Draft</status>
+        <versionIdentifier>urSr57sqPyL23HUoGPKpGFT6Mr130joomQWYeFoRe5I=_1</versionIdentifier>
+    </templateVersions>
+    <type>einstein_gpt__flex</type>
+    <visibility>Global</visibility>
+</GenAiPromptTemplate>
